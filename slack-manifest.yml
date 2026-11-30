@@ -12,7 +12,7 @@ oauth_config:
       - chat:write
 settings:
   event_subscriptions:
-    request_url: https://YOUR-PROJECT.vercel.app/api/slack/events
+    request_url: https://matt-agent-rouge.vercel.app/api/slack/events
     bot_events:
       - app_mention
   org_deploy_enabled: false
