@@ -1,6 +1,6 @@
 display_information:
   name: Random Number Bot
-  description: Replies in the thread with a random number when mentioned.
+  description: Runs your message as a Claude Code prompt in an E2B sandbox and replies in the thread.
 features:
   bot_user:
     display_name: random-number-bot

@@ -1,7 +1,19 @@
-# Random Number Slack Bot (Python)
+# Claude Code Slack Bot (Python + E2B)
 
-Mention the bot in Slack (`@bot`) and it replies in the thread with a random number (1–100).
-The whole bot is `api/slack/events.py`, using only Python's standard library.
+Mention the bot in Slack (`@random-number-bot write a haiku about dice`) and it runs your message
+as a prompt to [Claude Code](https://e2b.dev/docs/template/examples/claude-code) inside a fresh
+E2B sandbox, then replies in the thread with the result. The bot is `api/slack/events.py`.
+
+## One-time E2B setup
+
+1. Get an E2B API key from https://e2b.dev/dashboard.
+2. Run `claude setup-token` locally (requires a Claude subscription) and copy the long-lived
+   OAuth token. The bot passes it to Claude Code in the sandbox as `CLAUDE_CODE_OAUTH_TOKEN`.
+3. Build the `claude-code` template:
+   ```sh
+   pip install e2b
+   cd sandbox_template && E2B_API_KEY=... python build.py
+   ```
 
 ## Setup
 
@@ -13,6 +25,8 @@ The whole bot is `api/slack/events.py`, using only Python's standard library.
    vercel link
    vercel env add SLACK_SIGNING_SECRET production
    vercel env add SLACK_BOT_TOKEN production
+   vercel env add E2B_API_KEY production
+   vercel env add CLAUDE_CODE_OAUTH_TOKEN production
    vercel --prod
    ```
 5. **Event Subscriptions** → enable, set Request URL to
@@ -20,3 +34,7 @@ The whole bot is `api/slack/events.py`, using only Python's standard library.
 6. Invite the bot to a channel (`/invite @yourbot`) and mention it.
 
 > Note: Vercel Deployment Protection must not block `/api/slack/events` on the production URL, or Slack can't reach it.
+
+> Note: Claude usually takes longer than Slack's 3-second ack window. The bot posts "⏳ Working on it…",
+> keeps running (up to ~4 minutes), then edits that message with the answer. Slack's automatic retries
+> are acknowledged and ignored, so you get one reply per mention.
