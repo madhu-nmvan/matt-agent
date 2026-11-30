@@ -1,0 +1,20 @@
+display_information:
+  name: Random Number Bot
+  description: Replies in the thread with a random number when mentioned.
+features:
+  bot_user:
+    display_name: random-number-bot
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - chat:write
+settings:
+  event_subscriptions:
+    request_url: https://matt-agent-rouge.vercel.app/api/slack/events
+    bot_events:
+      - app_mention
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
