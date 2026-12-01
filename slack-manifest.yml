@@ -1,6 +1,6 @@
 display_information:
   name: Random Number Bot
-  description: Replies in the thread with a random number when mentioned.
+  description: Runs your message as a Claude Code prompt in an E2B sandbox and replies in the thread.
 features:
   bot_user:
     display_name: random-number-bot
@@ -10,11 +10,18 @@ oauth_config:
     bot:
       - app_mentions:read
       - chat:write
+      - channels:history
+      - groups:history
+      - files:read
+      - files:write
+      - reactions:write
 settings:
   event_subscriptions:
     request_url: https://matt-agent-rouge.vercel.app/api/slack/events
     bot_events:
       - app_mention
+      - message.channels
+      - message.groups
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false
