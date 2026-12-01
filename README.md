@@ -4,6 +4,14 @@ Mention the bot in Slack (`@random-number-bot write a haiku about dice`) and it 
 as a prompt to [Claude Code](https://e2b.dev/docs/template/examples/claude-code) inside a fresh
 E2B sandbox, then replies in the thread with the result. The bot is `api/slack/events.py`.
 
+- **Threads:** reply in a thread the bot has posted in (no re-mention needed) and it continues the
+  conversation. Each sandbox is thrown away after the run, so the bot replays the thread
+  transcript (`conversations.replies`) into the prompt each turn; no database needed.
+- **Attachments:** images/files attached to a message are downloaded into the sandbox
+  (`/tmp/inputs/`) so Claude can read them.
+- **Sending files:** anything Claude writes to `/tmp/outputs/` is uploaded to the thread.
+- **Reactions:** 👀 when a message is picked up, then ✅ on success or ❌ on failure.
+
 ## One-time E2B setup
 
 1. Get an E2B API key from https://e2b.dev/dashboard.
@@ -18,7 +26,7 @@ E2B sandbox, then replies in the thread with the result. The bot is `api/slack/e
 ## Setup
 
 1. **Create a Slack app** at https://api.slack.com/apps → *From scratch*.
-2. **OAuth & Permissions** → add Bot Token Scopes: `app_mentions:read`, `chat:write`. Install to workspace and copy the **Bot User OAuth Token** (`xoxb-...`).
+2. **OAuth & Permissions** → add Bot Token Scopes: `app_mentions:read`, `chat:write`, `channels:history`, `groups:history`, `files:read`, `files:write`, `reactions:write` (or paste `slack-manifest.yml` into the App Manifest editor). Install to workspace and copy the **Bot User OAuth Token** (`xoxb-...`). After changing scopes or events, **reinstall** the app.
 3. **Basic Information** → copy the **Signing Secret**.
 4. **Deploy to Vercel** and set env vars:
    ```sh
@@ -30,7 +38,7 @@ E2B sandbox, then replies in the thread with the result. The bot is `api/slack/e
    vercel --prod
    ```
 5. **Event Subscriptions** → enable, set Request URL to
-   `https://<your-project>.vercel.app/api/slack/events`, and subscribe to the bot event `app_mention`. Save (reinstall if prompted).
+   `https://<your-project>.vercel.app/api/slack/events`, and subscribe to the bot events `app_mention`, `message.channels`, `message.groups`. Save (reinstall if prompted).
 6. Invite the bot to a channel (`/invite @yourbot`) and mention it.
 
 > Note: Vercel Deployment Protection must not block `/api/slack/events` on the production URL, or Slack can't reach it.
