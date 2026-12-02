@@ -36,7 +36,7 @@ from bot.push_guard import HOOK_PATH, HOOK_SETTINGS, HOOK_SOURCE  # noqa: E402
 
 SIGNING_SECRET = os.environ.get("SLACK_SIGNING_SECRET", "")
 BOT_TOKEN = os.environ.get("SLACK_BOT_TOKEN", "")
-E2B_TEMPLATE = os.environ.get("E2B_TEMPLATE", "claude-code")
+E2B_TEMPLATE = os.environ.get("E2B_TEMPLATE", "madhu-vankudothu-claude-code")
 # Long-lived Claude subscription token from `claude setup-token`.
 CLAUDE_CODE_OAUTH_TOKEN = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "")
 
