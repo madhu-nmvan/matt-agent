@@ -1,2 +1,4 @@
 e2b>=2.43.0
 slack_sdk>=3.33.0
+# RS256 signing for the GitHub App JWT (Python has no RSA signing in the stdlib).
+cryptography>=44.0.0
